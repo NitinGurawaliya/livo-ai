@@ -96,6 +96,12 @@ export function usePronunciationAnalysis() {
     fileInputRef.current?.click();
   }, []);
 
+  const tryAgain = useCallback(() => {
+    setError(null);
+    setResult(null);
+    setFileName(null);
+  }, []);
+
   return {
     fileInputRef,
     consent,
@@ -107,6 +113,7 @@ export function usePronunciationAnalysis() {
     handleFileChange,
     handleDrop,
     retry,
+    tryAgain,
     reset,
   };
 }
